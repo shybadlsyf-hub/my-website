@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة مخزون البقالة</title>
+    <link rel="stylesheet" href="BASE.CSS">
+</head>
+<body>
+
+    <div id="loginContainer" class="login-container">
+        <h2>تسجيل الدخول</h2>
+        <input type="email" id="email" placeholder="البريد الإلكتروني" required>
+        <input type="password" id="password" placeholder="كلمة المرور" required>
+        <button id="loginBtn">دخول</button>
+        <button id="registerBtn">تسجيل جديد</button>
+        <button id="googleBtn">دخول بحساب جوجل</button>
+        <div id="recaptcha-container"></div>
+        <div id="qr-container" style="display: none;"></div>
+        <button id="logoutBtn" style="display: none;">خروج</button>
+    </div>
+
+    <div class="container" id="mainContainer" style="display: none;">
+        <h2>📦 نظام إدارة مخزون البقالة</h2>
+
+        <div id="notification" class="notification" style="display: none;"></div>
+
+        <button id="setupMFA" style="margin-bottom: 20px;">إعداد المصادقة الثنائية</button>
+
+        <div class="form-group">
+            <input type="text" id="productName" placeholder="اسم المنتج" required>
+            <input type="number" id="productQty" placeholder="الكمية" required>
+            <input type="date" id="productionDate" placeholder="تاريخ الإنتاج" required>
+            <input type="date" id="productDate" required>
+            <button id="addBtn">إضافة المنتج</button>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>اسم المنتج</th>
+                    <th>الكمية</th>
+                    <th>تاريخ الإنتاج</th>
+                    <th>تاريخ الانتهاء</th>
+                    <th>حالة الصلاحية</th>
+                    <th>إزالة</th>
+                </tr>
+            </thead>
+            <tbody id="tableBody">
+                </tbody>
+        </table>
+    </div>
+
+    <script type="module" src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/otplib@12.0.1/dist/otplib-browser.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+</body>
+</html>
