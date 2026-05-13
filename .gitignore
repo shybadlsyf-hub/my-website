@@ -1,0 +1,9 @@
+# Node modules (إذا أضفت لاحقاً)
+node_modules/
+
+# ملفات النظام
+.DS_Store
+Thumbs.db
+
+# ملفات البيئة (إذا كانت هناك)
+.env
