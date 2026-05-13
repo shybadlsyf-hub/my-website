@@ -248,17 +248,31 @@ window.removeProduct = function(key) {
     });
 };
 
-// دالة عرض الإشعارات داخل الموقع (نموذجية، تُستدعى من أماكن متعددة)
+// دالة عرض الإشعارات المبكرة (تُستخدم أيضاً لالتقاط أخطاء التحميل)
 function showNotification(message, type) {
+    // حاول العثور على العنصر، وإلا استخدم alert كنسخ احتياطي
     const notification = document.getElementById("notification");
-    if (!notification) return;
-    notification.textContent = message;
-    notification.className = `notification ${type}`;
-    notification.style.display = "block";
-    setTimeout(() => {
-        notification.style.display = "none";
-    }, 3000);
+    if (notification) {
+        notification.textContent = message;
+        notification.className = `notification ${type}`;
+        notification.style.display = "block";
+        setTimeout(() => { notification.style.display = "none"; }, 5000);
+    } else {
+        try { alert(message); } catch(e) { console.log(message); }
+    }
 }
+
+// التقاط الأخطاء غير المعالجة وعرضها داخل الموقع
+window.addEventListener('error', (event) => {
+    console.error('Window error:', event.error || event.message);
+    showNotification('حدث خطأ في الصفحة: ' + (event.error?.message || event.message), 'error');
+});
+window.addEventListener('unhandledrejection', (event) => {
+    console.error('Unhandled rejection:', event.reason);
+    const msg = event.reason?.message || String(event.reason);
+    showNotification('خطأ غير متوقع: ' + msg, 'error');
+});
+
 
 // وظيفة التحقق من TOTP
 async function verifyTOTP() {

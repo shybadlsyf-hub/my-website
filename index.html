@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>إدارة مخزون البقالة</title>
-    <link rel="stylesheet" href="BASE.CSS">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -14,7 +14,9 @@
         <input type="password" id="password" placeholder="كلمة المرور" required>
         <button id="loginBtn">دخول</button>
         <button id="registerBtn">تسجيل جديد</button>
-        <button id="googleBtn">دخول بحساب جوجل</button>
+        <!-- زر تسجيل الدخول باستخدام حساب Google (Login with Google) -->
+        <button id="googleBtn" type="button" aria-label="تسجيل الدخول باستخدام حساب جوجل" title="تسجيل الدخول باستخدام حساب جوجل" aria-describedby="googleBtnDesc">تسجيل الدخول باستخدام حساب جوجل</button>
+        <span id="googleBtnDesc" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;">يسمح هذا الزر بتسجيل الدخول باستخدام حساب Google عبر نافذة مصادقة خارجية.</span>
         <div id="recaptcha-container"></div>
         <div id="qr-container" style="display: none;"></div>
         <button id="logoutBtn" style="display: none;">خروج</button>
@@ -51,8 +53,8 @@
         </table>
     </div>
 
-    <script type="module" src="script.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/otplib@12.0.1/dist/otplib-browser.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+    <script type="module" src="script.js"></script>
 </body>
 </html>
